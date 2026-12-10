@@ -22,7 +22,6 @@ services:
         networks:
             - sail
         depends_on:
-            - mysql
             - redis
             - meilisearch
             - mailpit
@@ -107,13 +106,11 @@ services:
         ports:
             - '${FORWARD_PHPMYADMIN_PORT:-8080}:80'
         environment:
-            PMA_HOST: mysql
+            PMA_HOST: 10.20.9.1
             PMA_USER: '${DB_USERNAME}'
             PMA_PASSWORD: '${DB_PASSWORD}'
         networks:
             - sail
-        depends_on:
-            - mysql
 networks:
     sail:
         driver: bridge
@@ -124,3 +121,4 @@ volumes:
         driver: local
     sail-meilisearch:
         driver: local
+

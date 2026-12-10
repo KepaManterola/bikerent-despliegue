@@ -25,3 +25,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+!.env.example
+compose.antes-bd-remota.yaml
+.env.*
+!.env.example
